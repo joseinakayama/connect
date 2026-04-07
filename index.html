@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <!-- Import Maps: ベアスペシファイア → esm.sh URL -->
+    <!-- モジュールプリロード（初回ロード高速化） -->
+    <link href="https://esm.sh/react@18" rel="modulepreload"/>
+    <link href="https://esm.sh/react-dom@18" rel="modulepreload"/>
+    <link href="https://esm.sh/lucide-react@0.523.0?external=react,react-dom" rel="modulepreload"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com">
+      
+    </script>
+    <style>
+      
+    
+/* Reset and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* ===== Rich text (prose) styles for CMS content ===== */
+.prose {
+  color: #374151;
+  line-height: 1.7;
+}
+.prose h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+.prose h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+.prose h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #374151;
+}
+.prose p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+.prose li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+.prose blockquote {
+  border-left: 4px solid #d1d5db;
+  padding-left: 1.25rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin: 0 0 1rem 0;
+  color: #6b7280;
+  font-style: italic;
+}
+.prose blockquote p { margin-bottom: 0; }
+.prose code {
+  background-color: #f3f4f6;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+  color: #e11d48;
+}
+.prose pre {
+  background-color: #1f2937;
+  color: #f9fafb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+.prose pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+.prose a { color: #3b82f6; text-decoration: underline; }
+.prose a:hover { color: #2563eb; }
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
+.prose hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1.5rem 0;
+}
+.prose strong { font-weight: 600; color: #111827; }
+.prose em { font-style: italic; }
+.prose u { text-decoration: underline; }
+.prose s { text-decoration: line-through; }
+
+/* Tiptap text alignment support */
+.prose [style*="text-align: center"],
+.prose [style*="text-align:center"] {
+  text-align: center !important;
+}
+.prose [style*="text-align: right"],
+.prose [style*="text-align:right"] {
+  text-align: right !important;
+}
+.prose [style*="text-align: justify"],
+.prose [style*="text-align:justify"] {
+  text-align: justify !important;
+}
+
+    
+  
+    </style>
+    <style>
+      *, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-inset-4{inset:-1rem}.inset-0{inset:0px}.-bottom-24{bottom:-6rem}.-bottom-6{bottom:-1.5rem}.-left-24{left:-6rem}.-right-24{right:-6rem}.-right-6{right:-1.5rem}.-top-24{top:-6rem}.bottom-0{bottom:0px}.left-0{left:0px}.right-0{right:0px}.right-8{right:2rem}.top-0{top:0px}.top-6{top:1.5rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.col-span-1{grid-column:span 1 / span 1}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-96{height:24rem}.h-\[400px\]{height:400px}.h-auto{height:auto}.h-full{height:100%}.min-h-\[90vh\]{min-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-96{width:24rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}.rotate-3{--tw-rotate:3deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.-space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(-0.75rem * var(--tw-space-x-reverse));margin-left:calc(-0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-\[\#1b4332\]\/30{border-color:rgb(27 67 50 / 0.3)}.border-\[\#2D6A4F\]{--tw-border-opacity:1;border-color:rgb(45 106 79 / var(--tw-border-opacity, 1))}.border-\[\#FAEDCD\]{--tw-border-opacity:1;border-color:rgb(250 237 205 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-\[\#06C755\]{--tw-bg-opacity:1;background-color:rgb(6 199 85 / var(--tw-bg-opacity, 1))}.bg-\[\#1F2937\]{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-\[\#2D6A4F\]{--tw-bg-opacity:1;background-color:rgb(45 106 79 / var(--tw-bg-opacity, 1))}.bg-\[\#F9FAFB\]{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-\[\#FAEDCD\]{--tw-bg-opacity:1;background-color:rgb(250 237 205 / var(--tw-bg-opacity, 1))}.bg-\[\#FAEDCD\]\/30{background-color:rgb(250 237 205 / 0.3)}.bg-blue-50\/50{background-color:rgb(239 246 255 / 0.5)}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-red-50\/50{background-color:rgb(254 242 242 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-\[\#f09433\]{--tw-gradient-from:#f09433 var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 148 51 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-black\/80{--tw-gradient-from:rgb(0 0 0 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white\/95{--tw-gradient-from:rgb(255 255 255 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#e6683c\]{--tw-gradient-to:rgb(230 104 60 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #e6683c var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white\/80{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(255 255 255 / 0.8) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#bc1888\]{--tw-gradient-to:#bc1888 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-12{padding-bottom:3rem}.pb-3{padding-bottom:0.75rem}.pb-8{padding-bottom:2rem}.pl-4{padding-left:1rem}.pl-6{padding-left:1.5rem}.pt-16{padding-top:4rem}.pt-20{padding-top:5rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.italic{font-style:italic}.not-italic{font-style:normal}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:0.05em}.\!text-white{--tw-text-opacity:1 !important;color:rgb(255 255 255 / var(--tw-text-opacity, 1)) !important}.text-\[\#2D6A4F\]{--tw-text-opacity:1;color:rgb(45 106 79 / var(--tw-text-opacity, 1))}.text-\[\#D4A373\]{--tw-text-opacity:1;color:rgb(212 163 115 / var(--tw-text-opacity, 1))}.text-\[\#FAEDCD\]{--tw-text-opacity:1;color:rgb(250 237 205 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-50{--tw-text-opacity:1;color:rgb(249 250 251 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.opacity-10{opacity:0.1}.opacity-50{opacity:0.5}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.selection\:bg-\[\#2D6A4F\] *::selection{--tw-bg-opacity:1;background-color:rgb(45 106 79 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#2D6A4F\]::selection{--tw-bg-opacity:1;background-color:rgb(45 106 79 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.after\:bg-\[\#FAEDCD\]::after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(250 237 205 / var(--tw-bg-opacity, 1))}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-y-2:hover{--tw-translate-y:-0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#2D6A4F\]\/30:hover{border-color:rgb(45 106 79 / 0.3)}.hover\:bg-\[\#05b34c\]:hover{--tw-bg-opacity:1;background-color:rgb(5 179 76 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#1b4332\]:hover{--tw-bg-opacity:1;background-color:rgb(27 67 50 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E1306C\]:hover{--tw-bg-opacity:1;background-color:rgb(225 48 108 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#FAEDCD\]:hover{--tw-bg-opacity:1;background-color:rgb(250 237 205 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#2D6A4F\]:hover{--tw-text-opacity:1;color:rgb(45 106 79 / var(--tw-text-opacity, 1))}.hover\:text-\[\#FAEDCD\]:hover{--tw-text-opacity:1;color:rgb(250 237 205 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-\[\#1b4332\]{--tw-bg-opacity:1;background-color:rgb(27 67 50 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:flex-row{flex-direction:row}}@media (min-width: 768px){.md\:col-span-1{grid-column:span 1 / span 1}.md\:col-span-3{grid-column:span 3 / span 3}.md\:block{display:block}.md\:hidden{display:none}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:from-white\/90{--tw-gradient-from:rgb(255 255 255 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.md\:via-white\/70{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(255 255 255 / 0.7) var(--tw-gradient-via-position), var(--tw-gradient-to)}.md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-auto{height:auto}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:gap-20{gap:5rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.lg\:text-5xl{font-size:3rem;line-height:1}}
+    </style>
+    <style data-selector-mode-styles="true">
+      
+            .selector-hover {
+              outline: 2px solid rgba(59, 130, 246, 0.5) !important;
+              outline-offset: -2px !important;
+              cursor: pointer !important;
+            }
+            .selector-selected {
+              outline: 2px solid #ff7500 !important;
+              outline-offset: -2px !important;
+              box-shadow: inset 0 0 0 1000px rgba(255, 117, 0, 0.25) !important;
+            }
+            img.selector-hover {
+              filter: brightness(0.95) !important;
+            }
+            img.selector-selected {
+              filter: brightness(0.8) sepia(0.4) hue-rotate(-10deg) !important;
+            }
+            /* 画像オーバーレイ用スタイル */
+            .img-overlay-border {
+              pointer-events: none;
+              z-index: 9998;
+            }
+            .img-overlay-border.hover-blue {
+              border: 2px solid rgba(59, 130, 246, 0.7);
+              background: rgba(59, 130, 246, 0.1);
+            }
+            .img-overlay-border.selected-orange {
+              border: 2px solid #ff7500;
+              background: rgba(255, 117, 0, 0.15);
+            }
+          
+    </style>
+    <style data-css-edit-mode-styles="true">
+      
+            .css-edit-hover {
+              outline: 2px dashed #3b82f6 !important;
+              outline-offset: -2px !important;
+              cursor: pointer !important;
+            }
+            .css-edit-selected {
+              outline: 3px solid #3b82f6 !important;
+              outline-offset: -3px !important;
+              box-shadow: inset 0 0 0 1000px rgba(59, 130, 246, 0.25) !important;
+            }
+            img.css-edit-hover {
+              filter: brightness(0.95) !important;
+            }
+            img.css-edit-selected {
+              filter: brightness(0.85) saturate(1.3) !important;
+            }
+          
+    </style>
+  </head>
+  <body>
+    <div data-page="home" id="root">
+      <div class="min-h-screen bg-white font-sans text-gray-900 selection:bg-[#2D6A4F] selection:text-white">
+        <style>
+          
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+    
+    html { 
+      overflow-x: hidden; 
+      scroll-behavior: smooth; 
+    }
+    
+    body { 
+      font-family: 'Noto Sans JP', sans-serif; 
+      color: #1F2937; 
+      background-color: #FFFFFF; 
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .font-serif { 
+      font-family: 'Noto Serif JP', serif; 
+    }
+    
+    @keyframes fadeIn { 
+      from { opacity: 0; } 
+      to { opacity: 1; } 
+    }
+    
+    @keyframes slideInUp { 
+      from { transform: translateY(30px); opacity: 0; } 
+      to { transform: translateY(0); opacity: 1; } 
+    }
+
+    @keyframes slideInLeft { 
+      from { transform: translateX(-30px); opacity: 0; } 
+      to { transform: translateX(0); opacity: 1; } 
+    }
+    
+    .animate-fadeIn { animation: fadeIn 0.8s ease-out forwards; }
+    .animate-slideInUp { animation: slideInUp 0.8s ease-out forwards; }
+    .animate-slideInLeft { animation: slideInLeft 0.8s ease-out forwards; }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+
+    .section-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2D6A4F;
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 3px;
+      background-color: #D4A373;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: #4B5563;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  
+        </style>
+
+        <header class="fixed top-0 w-full z-50 transition-all duration-300 bg-white shadow-md py-3" title="">
+          <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+              <button class="site-logo flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-full bg-[#2D6A4F] flex items-center justify-center text-white group-hover:bg-[#1b4332] transition-colors">
+                  <svg
+                    aria-hidden="true"
+                    class="lucide lucide-activity w-6 h-6"
+                    fill="none"
+                    height="24"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewbox="0 0 24 24"
+                    width="24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2">
+                    </path>
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <h1 class="font-serif font-bold text-lg md:text-xl text-[#2D6A4F] leading-tight" title="">
+                    ボディーメイク&amp;ケア
+                    <br class="md:hidden"/>
+                    コネクト
+                  </h1>
+                </div>
+              </button>
+
+              <nav class="hidden lg:flex items-center gap-8" title="">
+                <ul class="flex items-center gap-6" title="">
+                  <li>
+                    <a class="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors" href="#about">当院について</a>
+                  </li>
+                  <li>
+                    <a
+                      class="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors"
+                      href="#services"
+                      title="">特徴</a>
+                  </li>
+                  <li title="">
+                    <a
+                      class="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors"
+                      href="#pricing"
+                      title="">メニュー・料金</a>
+                  </li>
+                  <li title="">
+                    <a
+                      class="text-sm font-medium text-gray-700 hover:text-[#2D6A4F] transition-colors"
+                      href="#access"
+                      title="">アクセス</a>
+                  </li>
+                </ul>
+                <div class="flex items-center gap-3 border-l border-gray-200 pl-6" title="">
+                  <a
+                    class="flex items-center gap-2 text-sm font-medium text-white bg-[#2D6A4F] px-5 py-2.5 rounded-full hover:bg-[#1b4332] transition-colors shadow-sm"
+                    href="#contact"
+                    title=""><svg
+                                                                                                                                                                                                    aria-hidden="true"
+                                                                                                                                                                                                    class="lucide lucide-calendar w-4 h-4"
+                                                                                                                                                                                                    fill="none"
+                                                                                                                                                                                                    height="24"
+                                                                                                                                                                                                    stroke="currentColor"
+                                                                                                                                                                                                    stroke-linecap="round"
+                                                                                                                                                                                                    stroke-linejoin="round"
+                                                                                                                                                                                                    stroke-width="2"
+                                                                                                                                                                                                    viewbox="0 0 24 24"
+                                                                                                                                                                                                    width="24"
+                                                                                                                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 2v4">
+                      </path>
+                      <path d="M16 2v4">
+                      </path>
+                      <rect
+                        height="18"
+                        rx="2"
+                        width="18"
+                        x="3"
+                        y="4">
+                      </rect>
+                      <path d="M3 10h18">
+                      </path>
+                    </svg>
+                    <span title="">ご予約</span></a>
+                </div>
+              </nav>
+
+              <button aria-label="メニューを開く" class="lg:hidden p-2 text-gray-600">
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-menu w-6 h-6"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 12h16">
+                  </path>
+                  <path d="M4 18h16">
+                  </path>
+                  <path d="M4 6h16">
+                  </path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main>
+
+          <section class="relative w-full min-h-[90vh] flex items-center pt-20 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+              <img
+                alt="リラックスできる自然豊かな空間"
+                class="w-full h-full object-cover"
+                loading="eager"
+                src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/hero_20260407_084055_5439f7a0.jpg"/>
+              <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent md:from-white/90 md:via-white/70" title="">
+              </div>
+            </div>
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-20" title="">
+              <div class="max-w-2xl animate-slideInUp" title="">
+                <div class="inline-block px-4 py-1.5 bg-[#FAEDCD] text-[#2D6A4F] font-bold text-sm rounded-full mb-6 shadow-sm">
+                  茨城県古河市の整体・治療院
+                </div>
+                <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6" title="">
+                  世界基準のボディケアを、
+                  <br/>
+                  <span class="text-[#2D6A4F]">古河の皆様へ。</span>
+                </h2>
+                <p class="text-lg md:text-xl text-gray-700 mb-10 leading-relaxed font-medium" title="">
+                  元ドイツプロサッカーチーム専属メディカルスタッフ。
+                  <br class="hidden md:block"/>
+                  スポーツ現場で培った確かな技術で、
+                  <br class="hidden md:block"/>
+                  あなたの身体を根本から整えます。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4" title="">
+                  <a class="flex items-center justify-center gap-2 bg-[#2D6A4F] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#1b4332] transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1" href="#contact"><svg
+                                                                                                                                                                                                                                                  aria-hidden="true"
+                                                                                                                                                                                                                                                  class="lucide lucide-calendar w-5 h-5"
+                                                                                                                                                                                                                                                  fill="none"
+                                                                                                                                                                                                                                                  height="24"
+                                                                                                                                                                                                                                                  stroke="currentColor"
+                                                                                                                                                                                                                                                  stroke-linecap="round"
+                                                                                                                                                                                                                                                  stroke-linejoin="round"
+                                                                                                                                                                                                                                                  stroke-width="2"
+                                                                                                                                                                                                                                                  viewbox="0 0 24 24"
+                                                                                                                                                                                                                                                  width="24"
+                                                                                                                                                                                                                                                  xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 2v4">
+                      </path>
+                      <path d="M16 2v4">
+                      </path>
+                      <rect
+                        height="18"
+                        rx="2"
+                        width="18"
+                        x="3"
+                        y="4">
+                      </rect>
+                      <path d="M3 10h18">
+                      </path>
+                    </svg>
+                    <span>ご予約・お問い合わせ</span></a>
+                  <a class="flex items-center justify-center gap-2 bg-white text-[#2D6A4F] border-2 border-[#2D6A4F] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#FAEDCD] transition-all" href="#services"><span>施術メニューを見る</span>
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-arrow-right w-5 h-5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M5 12h14">
+                      </path>
+                      <path d="m12 5 7 7-7 7">
+                      </path>
+                    </svg></a>
+                </div>
+                <div class="mt-12 flex items-center gap-6" title="">
+                  <div class="flex -space-x-3">
+                    <img
+                      alt="アスリート"
+                      class="w-12 h-12 rounded-full border-2 border-white shadow-sm object-cover"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/menu_20260407_084059_807b6a20.jpg"/>
+                    <img
+                      alt="スポーツケア"
+                      class="w-12 h-12 rounded-full border-2 border-white shadow-sm object-cover"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/menu_20260407_084058_4afdafea.jpg"/>
+                    <div class="w-12 h-12 rounded-full border-2 border-white bg-[#FAEDCD] flex items-center justify-center shadow-sm z-10">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-plus w-5 h-5 text-[#2D6A4F]"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12h14">
+                        </path>
+                        <path d="M12 5v14">
+                        </path>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="text-sm font-medium text-gray-600">
+                    トップアスリートから
+                    <br/>
+                    日常の不調まで幅広く対応
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="w-full bg-white py-24"
+            id="about"
+            title="">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8" title="">
+              <div class="section-title-wrapper animate-slideInUp" title="">
+                <span class="section-subtitle">About Us</span>
+                <h2 class="section-title" title="">
+                  代表紹介・コンセプト
+                </h2>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mt-12">
+                <div class="relative animate-slideInLeft">
+                  <div class="absolute -inset-4 bg-[#FAEDCD] rounded-2xl transform rotate-3 z-0" title="">
+                  </div>
+                  <img
+                    alt="代表のプロフィール写真"
+                    class="relative z-10 w-full h-auto rounded-2xl shadow-xl object-cover aspect-[4/5]"
+                    loading="lazy"
+                    src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/about_20260407_084257_1d834620.jpg"
+                    title=""/>
+                  <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg z-20 border border-gray-100 hidden md:block">
+                    <div class="flex items-center gap-4">
+                      <div class="w-12 h-12 bg-[#2D6A4F] rounded-full flex items-center justify-center text-white">
+                        <svg
+                          aria-hidden="true"
+                          class="lucide lucide-award w-6 h-6"
+                          fill="none"
+                          height="24"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          viewbox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526">
+                          </path>
+                          <circle
+                            cx="12"
+                            cy="8"
+                            r="6">
+                          </circle>
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="text-xs text-gray-500 font-bold mb-1">
+                          経歴
+                        </p>
+                        <p class="text-sm font-bold text-gray-900">
+                          元ドイツプロサッカーチーム
+                          <br/>
+                          専属メディカルスタッフ
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="animate-slideInUp stagger-2" title="">
+                  <h3 class="font-serif text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-tight">
+                    本場ドイツでの経験を、
+                    <br/>
+                    地元・古河に還元したい。
+                  </h3>
+                  <div class="space-y-6 text-gray-600 leading-relaxed">
+                    <p>
+                      古河市で生まれ育ち、サッカーに打ち込んだ学生時代。その後、本場ドイツへ渡り、プロサッカーチームの専属メディカルスタッフとして世界基準の技術と知識を培ってきました。
+                    </p>
+                    <p>
+                      スポーツの最前線では、選手のパフォーマンスを最大限に引き出すための緻密なケアと、怪我からの早期復帰をサポートする高度な技術が求められます。私はその厳しい環境の中で、数多くのトップアスリートの身体と向き合ってきました。
+                    </p>
+                    <p title="">
+                      その経験と技術を、地元・古河の皆様に還元したいという強い想いから「ボディーメイク&amp;ケア コネクト」を開院いたしました。
+                    </p>
+                    <p class="font-medium text-gray-900 border-l-4 border-[#2D6A4F] pl-4 py-1 bg-gray-50" title="">
+                      日常の肩こりや腰痛といった不調から、スポーツ愛好家のパフォーマンス向上、そしてトップアスリートのケアまで。一人ひとりの身体の状態に合わせた最適なアプローチをお約束します。
+                    </p>
+                  </div>
+                  <div class="mt-10 grid grid-cols-2 gap-6">
+                    <div class="bg-[#F9FAFB] p-5 rounded-xl border border-gray-100">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-globe w-8 h-8 text-[#2D6A4F] mb-3"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10">
+                        </circle>
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20">
+                        </path>
+                        <path d="M2 12h20">
+                        </path>
+                      </svg>
+                      <h4 class="font-bold text-gray-900 mb-2">
+                        世界基準の技術
+                      </h4>
+                      <p class="text-sm text-gray-600">
+                        プロスポーツ現場で培った最新の知見と確かな施術技術を提供します。
+                      </p>
+                    </div>
+                    <div class="bg-[#F9FAFB] p-5 rounded-xl border border-gray-100" title="">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-map-pin w-8 h-8 text-[#2D6A4F] mb-3"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                        </path>
+                        <circle
+                          cx="12"
+                          cy="10"
+                          r="3">
+                        </circle>
+                      </svg>
+                      <h4 class="font-bold text-gray-900 mb-2">
+                        地域密着
+                      </h4>
+                      <p class="text-sm text-gray-600">
+                        古河市の皆様の健康な毎日を、身近な場所でサポートし続けます。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="w-full bg-[#F9FAFB] py-24"
+            id="services"
+            title="">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8" title="">
+              <div class="section-title-wrapper animate-slideInUp" title="">
+                <span class="section-subtitle">Our Services</span>
+                <h2 class="section-title" title="">
+                  当院の特徴・アプローチ
+                </h2>
+                <p class="mt-6 text-center text-gray-600 max-w-2xl">
+                  あらゆる身体の悩みに、最適なアプローチを。
+                  <br/>
+                  日常の不調改善から、アスリートのパフォーマンス向上まで幅広く対応いたします。
+                </p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 transition-transform duration-300 hover:-translate-y-2 animate-slideInUp stagger-1">
+                  <div class="h-48 overflow-hidden">
+                    <img
+                      alt="日常の不調改善"
+                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/about_20260407_084056_cdea704d.jpg"/>
+                  </div>
+                  <div class="p-8">
+                    <div class="w-14 h-14 bg-[#FAEDCD] text-[#2D6A4F] rounded-xl flex items-center justify-center mb-6 shadow-sm">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-activity w-8 h-8"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2">
+                        </path>
+                      </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-4">
+                      日常の不調改善
+                    </h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                      慢性的な肩こり、腰痛、頭痛、疲労感など、日常生活で生じる身体の不調を根本から見直し、改善へと導きます。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">肩こり</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">腰痛</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">疲労回復</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">姿勢改善</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 transition-transform duration-300 hover:-translate-y-2 animate-slideInUp stagger-2" title="">
+                  <div class="h-48 overflow-hidden">
+                    <img
+                      alt="スポーツメンテナンス"
+                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/service_20260407_084125_bd8e30e0.jpg"
+                      title=""/>
+                  </div>
+                  <div class="p-8" title="">
+                    <div class="w-14 h-14 bg-[#FAEDCD] text-[#2D6A4F] rounded-xl flex items-center justify-center mb-6 shadow-sm">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-zap w-8 h-8"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z">
+                        </path>
+                      </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-4">
+                      スポーツメンテナンス
+                    </h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed" title="">
+                      プロの現場で培った技術で、パフォーマンス向上、疲労の早期回復、怪我の予防とリハビリテーションをサポートします。
+                    </p>
+                    <div class="flex flex-wrap gap-2" title="">
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">パフォーマンス向上</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">怪我予防</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">コンディショニング</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 transition-transform duration-300 hover:-translate-y-2 animate-slideInUp stagger-3">
+                  <div class="h-48 overflow-hidden">
+                    <img
+                      alt="ボディーメイク・美容"
+                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/service_20260407_084119_1782deac.jpg"/>
+                  </div>
+                  <div class="p-8">
+                    <div class="w-14 h-14 bg-[#FAEDCD] text-[#2D6A4F] rounded-xl flex items-center justify-center mb-6 shadow-sm">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-sparkles w-8 h-8"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z">
+                        </path>
+                        <path d="M20 3v4">
+                        </path>
+                        <path d="M22 5h-4">
+                        </path>
+                        <path d="M4 17v2">
+                        </path>
+                        <path d="M5 18H3">
+                        </path>
+                      </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-gray-900 mb-4">
+                      ボディーメイク・美容
+                    </h3>
+                    <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                      骨格の歪みを整えることで、本来の美しい姿勢を取り戻します。小顔矯正や産後の骨盤矯正など、美容目的のケアも承ります。
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">骨盤矯正</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">小顔矯正</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">姿勢改善</span>
+                      <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">産後ケア</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="w-full bg-[#2D6A4F] py-24 relative overflow-hidden" title="">
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+              <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white blur-3xl">
+              </div>
+              <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-white blur-3xl">
+              </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10" title="">
+              <div class="section-title-wrapper animate-slideInUp">
+                <span class="section-subtitle text-white" title="">Testimonials</span>
+                <h2 class="section-title !text-white drop-shadow-md after:bg-[#FAEDCD]" title="">
+                  サポート選手のご紹介
+                </h2>
+                <p class="mt-6 text-center text-white/90 max-w-2xl">
+                  プロの現場で選ばれる確かなボディケア。
+                  <br/>
+                  第一線で活躍するアスリートの皆様のコンディショニングをサポートしています。
+                </p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12" title="">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-2xl animate-slideInUp stagger-1 flex flex-col">
+                  <div class="aspect-[3/4] overflow-hidden relative group">
+                    <img
+                      alt="プロサッカー選手"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/contact_20260407_085147_89bf7d28.jpg"
+                      title=""/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                      <p class="text-xs text-[#FAEDCD] font-bold mb-1 tracking-wider">
+                        サッカー
+                      </p>
+                      <h3 class="font-serif text-2xl font-bold text-white">
+                        プロサッカー選手
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="p-8 relative flex-grow">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-quote absolute top-6 right-8 w-12 h-12 text-gray-50 opacity-50"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z">
+                      </path>
+                      <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z">
+                      </path>
+                    </svg>
+                    <p class="text-gray-700 text-base leading-relaxed relative z-10 italic">
+                      「ドイツ時代からケアをお願いしています。試合前のコンディショニングから、試合後の疲労回復まで、私の身体を熟知してくれているので全幅の信頼を置いています。怪我のリスクが減り、パフォーマンスが安定しました。」
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden shadow-2xl animate-slideInUp stagger-2 flex flex-col">
+                  <div class="aspect-[3/4] overflow-hidden relative group">
+                    <img
+                      alt="実業団 陸上競技選手"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/contact_20260407_085144_cbe98a6b.jpg"
+                      title=""/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                      <p class="text-xs text-[#FAEDCD] font-bold mb-1 tracking-wider">
+                        陸上競技
+                      </p>
+                      <h3 class="font-serif text-2xl font-bold text-white">
+                        実業団 陸上競技選手
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="p-8 relative flex-grow">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-quote absolute top-6 right-8 w-12 h-12 text-gray-50 opacity-50"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z">
+                      </path>
+                      <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z">
+                      </path>
+                    </svg>
+                    <p class="text-gray-700 text-base leading-relaxed relative z-10 italic">
+                      「慢性的なアキレス腱の痛みに悩んでいましたが、こちらで深部筋肉へのアプローチと動作改善の指導を受けてから、痛みが嘘のように引きました。自己ベスト更新の大きな要因となっています。」
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden shadow-2xl animate-slideInUp stagger-3 flex flex-col">
+                  <div class="aspect-[3/4] overflow-hidden relative group">
+                    <img
+                      alt="プロバスケットボール選手"
+                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                      src="https://img.dekirukun.ai/generated-images/sites/465b9376-c9da-498c-b004-5569df669870/contact_20260407_085143_1cfa1ee5.jpg"
+                      title=""/>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                      <p class="text-xs text-[#FAEDCD] font-bold mb-1 tracking-wider">
+                        バスケットボール
+                      </p>
+                      <h3 class="font-serif text-2xl font-bold text-white">
+                        プロバスケットボール選手
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="p-8 relative flex-grow">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-quote absolute top-6 right-8 w-12 h-12 text-gray-50 opacity-50"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z">
+                      </path>
+                      <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z">
+                      </path>
+                    </svg>
+                    <p class="text-gray-700 text-base leading-relaxed relative z-10 italic">
+                      「ハードなシーズン中、常にベストな状態でコートに立てるのはコネクトさんのサポートのおかげです。細かい違和感も見逃さず、的確にアジャストしてくれます。」
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="w-full bg-white py-24"
+            id="pricing"
+            title="">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+              <div class="section-title-wrapper animate-slideInUp">
+                <span class="section-subtitle">Menu &amp; Price</span>
+                <h2 class="section-title">
+                  施術メニュー・料金
+                </h2>
+                <p class="mt-6 text-center text-gray-600 max-w-2xl">
+                  お一人おひとりの状態に合わせた最適な施術プランをご提案します。
+                  <br/>
+                  ※料金はすべて税込価格です。
+                </p>
+              </div>
+              <div class="mt-12 space-y-12 max-w-4xl mx-auto">
+                <div class="animate-slideInUp stagger-1">
+                  <h3 class="flex items-center gap-3 text-xl font-bold text-[#2D6A4F] mb-6 border-b-2 border-[#FAEDCD] pb-3">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-check w-6 h-6"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 6 9 17l-5-5">
+                      </path>
+                    </svg>
+                    マッサージ治療
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            深部筋肉マッサージ
+                          </h4>
+                          <span class="px-3 py-1 bg-white text-gray-600 text-sm font-medium rounded-full border border-gray-200">30分</span>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;4,000
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        痛みの原因となる深層の筋肉にアプローチし、根本改善を目指します。
+                      </p>
+                    </div>
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            深部筋肉マッサージ
+                          </h4>
+                          <span class="px-3 py-1 bg-white text-gray-600 text-sm font-medium rounded-full border border-gray-200">50分</span>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;6,000
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        全身のバランスを整えながら、特に気になる部位を念入りにケアします。
+                      </p>
+                    </div>
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            リラクゼーションマッサージ
+                          </h4>
+                          <span class="px-3 py-1 bg-white text-gray-600 text-sm font-medium rounded-full border border-gray-200">30分</span>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;4,000
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        日々の疲労やストレスを和らげる、心地よい圧でのマッサージです。
+                      </p>
+                    </div>
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            リラクゼーションマッサージ
+                          </h4>
+                          <span class="px-3 py-1 bg-white text-gray-600 text-sm font-medium rounded-full border border-gray-200">50分</span>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;6,000
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        全身の緊張を解きほぐし、深いリラクゼーション効果をもたらします。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="animate-slideInUp stagger-2">
+                  <h3 class="flex items-center gap-3 text-xl font-bold text-[#2D6A4F] mb-6 border-b-2 border-[#FAEDCD] pb-3">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-check w-6 h-6"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 6 9 17l-5-5">
+                      </path>
+                    </svg>
+                    オプション・特別メニュー
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            カッピング
+                          </h4>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          ＋&yen;1,000
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        血流を促進し、老廃物の排出を促します。※マッサージ治療後のみ追加可能
+                      </p>
+                    </div>
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            小顔矯正
+                          </h4>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;5,000
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        顔の骨格の歪みを整え、むくみを解消。スッキリとしたフェイスラインへ。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="animate-slideInUp stagger-3">
+                  <h3 class="flex items-center gap-3 text-xl font-bold text-[#2D6A4F] mb-6 border-b-2 border-[#FAEDCD] pb-3">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-check w-6 h-6"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 6 9 17l-5-5">
+                      </path>
+                    </svg>
+                    学生向け
+                  </h3>
+                  <div class="space-y-4">
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            ジュニアコース
+                          </h4>
+                          <span class="px-3 py-1 bg-white text-gray-600 text-sm font-medium rounded-full border border-gray-200">30分</span>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;3,500
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        成長期のスポーツ障害予防や、部活動の疲労回復に特化したケア。
+                      </p>
+                    </div>
+                    <div class="bg-[#F9FAFB] p-6 rounded-xl border border-gray-100 hover:border-[#2D6A4F]/30 transition-colors">
+                      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <div class="flex items-center gap-3">
+                          <h4 class="font-bold text-gray-900 text-lg">
+                            ジュニアコース
+                          </h4>
+                          <span class="px-3 py-1 bg-white text-gray-600 text-sm font-medium rounded-full border border-gray-200">50分</span>
+                        </div>
+                        <div class="text-xl font-bold text-[#D4A373]">
+                          &yen;5,500
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-600">
+                        試合前のコンディショニングや、全身のバランス調整を行います。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-16 bg-[#FAEDCD]/30 p-8 rounded-2xl text-center max-w-4xl mx-auto border border-[#FAEDCD]">
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-info w-8 h-8 text-[#D4A373] mx-auto mb-4"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="10">
+                  </circle>
+                  <path d="M12 16v-4">
+                  </path>
+                  <path d="M12 8h.01">
+                  </path>
+                </svg>
+                <h4 class="font-bold text-gray-900 mb-2">
+                  初めての方へ
+                </h4>
+                <p class="text-sm text-gray-600">
+                  初回は丁寧な問診と身体のチェックを行うため、施術時間＋15〜20分程度のお時間をいただいております。
+                  <br/>
+                  どのようなメニューを選べばよいか分からない場合は、ご予約時にお気軽にご相談ください。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="w-full bg-[#F9FAFB] py-24"
+            id="contact"
+            title="">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+              <div class="section-title-wrapper animate-slideInUp" title="">
+                <span class="section-subtitle">Contact &amp; Reservation</span>
+                <h2 class="section-title">
+                  ご予約・お問い合わせ
+                </h2>
+                <p class="mt-6 text-center text-gray-600 max-w-2xl" title="">
+                  最新の予約状況やメニューについて、お気軽にお問い合わせください。
+                  <br/>
+                  InstagramのDM、またはLINEからもご予約を承っております。
+                </p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-5xl mx-auto">
+                <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 animate-slideInUp">
+                  <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-md">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-instagram w-8 h-8"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect
+                          height="20"
+                          rx="5"
+                          ry="5"
+                          width="20"
+                          x="2"
+                          y="2">
+                        </rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z">
+                        </path>
+                        <line
+                          x1="17.5"
+                          x2="17.51"
+                          y1="6.5"
+                          y2="6.5">
+                        </line>
+                      </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">
+                      Instagram
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-6">
+                      最新の予約状況や院内の様子を発信中。
+                      <br/>
+                      DMからのご予約も可能です。
+                    </p>
+                    <a
+                      class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 bg-gray-50 hover:bg-gray-100 text-gray-900 font-medium rounded-xl transition-colors border border-gray-200"
+                      href="https://instagram.com/connect.11029"
+                      rel="noopener noreferrer"
+                      target="_blank"><span>@connect.11029</span>
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-external-link w-4 h-4"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 3h6v6">
+                        </path>
+                        <path d="M10 14 21 3">
+                        </path>
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                        </path>
+                      </svg></a>
+                  </div>
+                  <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-[#06C755] rounded-2xl flex items-center justify-center text-white mx-auto mb-4 shadow-md">
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-message-circle w-8 h-8"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z">
+                        </path>
+                      </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 mb-2">
+                      LINE公式アカウント
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-6">
+                      お友達追加で簡単にご予約・お問い合わせが可能です。
+                    </p>
+                    <a class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 bg-[#06C755] hover:bg-[#05b34c] text-white font-medium rounded-xl transition-colors shadow-sm" href="#"><span>LINEで予約する</span>
+                      <svg
+                        aria-hidden="true"
+                        class="lucide lucide-arrow-right w-4 h-4"
+                        fill="none"
+                        height="24"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewbox="0 0 24 24"
+                        width="24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12h14">
+                        </path>
+                        <path d="m12 5 7 7-7 7">
+                        </path>
+                      </svg></a>
+                  </div>
+                  <div class="bg-[#2D6A4F] p-8 rounded-2xl shadow-sm text-white text-center">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-phone w-8 h-8 mx-auto mb-4 opacity-80"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384">
+                      </path>
+                    </svg>
+                    <h3 class="font-bold mb-2">
+                      お電話でのご予約
+                    </h3>
+                    <a class="block text-2xl font-bold mb-2 hover:text-[#FAEDCD] transition-colors" href="tel:090-4824-4389">090-4824-4389</a>
+                    <p class="text-xs opacity-80">
+                      ※施術中は電話に出られない場合がございます。
+                      <br/>
+                      その際は折り返しご連絡いたします。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="w-full bg-white py-24"
+            id="access"
+            title="">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+              <div class="section-title-wrapper animate-slideInUp">
+                <span class="section-subtitle">Access</span>
+                <h2 class="section-title">
+                  店舗情報・アクセス
+                </h2>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+                <div class="animate-slideInLeft">
+                  <div class="bg-[#F9FAFB] p-8 rounded-2xl border border-gray-100 h-full" title="">
+                    <h3 class="font-serif text-2xl font-bold text-[#2D6A4F] mb-8">
+                      ボディーメイク&amp;ケア コネクト
+                    </h3>
+                    <div class="space-y-6">
+                      <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-map-pin w-5 h-5 text-[#2D6A4F]"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewbox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle
+                              cx="12"
+                              cy="10"
+                              r="3">
+                            </circle>
+                          </svg>
+                        </div>
+                        <div>
+                          <p class="font-bold text-gray-900 mb-1">
+                            住所
+                          </p>
+                          <address class="text-gray-600 not-italic leading-relaxed">
+                            <p>
+                              〒306-0023
+                            </p>
+                            <p>
+                              茨城県古河市本町4-6-9
+                            </p>
+                          </address>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-phone w-5 h-5 text-[#2D6A4F]"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewbox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384">
+                            </path>
+                          </svg>
+                        </div>
+                        <div>
+                          <p class="font-bold text-gray-900 mb-1">
+                            電話番号
+                          </p>
+                          <p class="text-gray-600">
+                            090-4824-4389
+                          </p>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
+                          <svg
+                            aria-hidden="true"
+                            class="lucide lucide-clock w-5 h-5 text-[#2D6A4F]"
+                            fill="none"
+                            height="24"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewbox="0 0 24 24"
+                            width="24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="10">
+                            </circle>
+                            <polyline points="12 6 12 12 16 14">
+                            </polyline>
+                          </svg>
+                        </div>
+                        <div class="w-full">
+                          <p class="font-bold text-gray-900 mb-3">
+                            営業時間
+                          </p>
+                          <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-center border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+                              <thead>
+                                <tr class="bg-[#2D6A4F] text-white">
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium">
+                                    曜日
+                                  </th>
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium">
+                                    月
+                                  </th>
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium">
+                                    火
+                                  </th>
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium text-blue-300">
+                                    水
+                                  </th>
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium">
+                                    木
+                                  </th>
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium">
+                                    金
+                                  </th>
+                                  <th class="py-2 px-2 border-r border-[#1b4332]/30 font-medium text-blue-300">
+                                    土
+                                  </th>
+                                  <th class="py-2 px-2 font-medium text-red-300">
+                                    日
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody class="text-gray-700">
+                                <tr class="border-b border-gray-100">
+                                  <td class="py-3 px-2 font-medium bg-gray-50">
+                                    9:00
+                                    <br/>
+                                    |
+                                    <br/>
+                                    17:00
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    〇
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    〇
+                                  </td>
+                                  <td class="py-3 px-2 bg-blue-50/50">
+                                    -
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    〇
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    〇
+                                  </td>
+                                  <td class="py-3 px-2 bg-blue-50/50">
+                                    -
+                                  </td>
+                                  <td class="py-3 px-2 bg-red-50/50">
+                                    -
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td class="py-3 px-2 font-medium bg-gray-50">
+                                    9:00
+                                    <br/>
+                                    |
+                                    <br/>
+                                    21:00
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    -
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    -
+                                  </td>
+                                  <td class="py-3 px-2 bg-blue-50/50 text-[#2D6A4F] font-bold">
+                                    〇
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    -
+                                  </td>
+                                  <td class="py-3 px-2">
+                                    -
+                                  </td>
+                                  <td class="py-3 px-2 bg-blue-50/50 text-[#2D6A4F] font-bold">
+                                    〇
+                                  </td>
+                                  <td class="py-3 px-2 bg-red-50/50 text-[#2D6A4F] font-bold">
+                                    〇
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="animate-slideInUp stagger-2 h-[400px] lg:h-auto rounded-2xl overflow-hidden shadow-md border border-gray-100">
+                  <iframe
+                    allowfullscreen=""
+                    height="100%"
+                    loading="lazy"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3215.352481061955!2d139.7042563152758!3d36.1944889800778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601f4a434c46f7bd%3A0x673c7b2e83161491!2z44CSMzA2LTAwMjMg6Iyo5Z-O55yM5Y-k5rKz5biC5pys55S677yU5LiB55uu77yW4oiS77yZ!5e0!3m2!1sja!2sjp!4v1620000000000!5m2!1sja!2sjp"
+                    style="border: 0px; min-height: 400px;"
+                    title="ボディーメイク&amp;ケア コネクトの地図"
+                    width="100%">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <footer class="w-full bg-[#1F2937] text-white pt-16 pb-8" title="">
+          <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-gray-700 pb-12">
+              <div class="col-span-1 md:col-span-1">
+                <button class="site-logo flex items-center gap-2 group mb-6 text-left">
+                  <div class="w-10 h-10 rounded-full bg-[#2D6A4F] flex items-center justify-center text-white">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-activity w-6 h-6"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2">
+                      </path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="font-serif font-bold text-xl text-white leading-tight">
+                      ボディーメイク&amp;ケア
+                      <br/>
+                      コネクト
+                    </h2>
+                  </div>
+                </button>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                  元ドイツプロサッカーチーム専属メディカルスタッフによる、世界基準のボディケアを古河の皆様へ。
+                </p>
+                <div class="flex gap-4">
+                  <a
+                    aria-label="Instagram"
+                    class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#E1306C] transition-colors"
+                    href="https://instagram.com/connect.11029"
+                    rel="noopener noreferrer"
+                    target="_blank"><svg
+                                                                                                                                                                                                                                                    aria-hidden="true"
+                                                                                                                                                                                                                                                    class="lucide lucide-instagram w-5 h-5"
+                                                                                                                                                                                                                                                    fill="none"
+                                                                                                                                                                                                                                                    height="24"
+                                                                                                                                                                                                                                                    stroke="currentColor"
+                                                                                                                                                                                                                                                    stroke-linecap="round"
+                                                                                                                                                                                                                                                    stroke-linejoin="round"
+                                                                                                                                                                                                                                                    stroke-width="2"
+                                                                                                                                                                                                                                                    viewbox="0 0 24 24"
+                                                                                                                                                                                                                                                    width="24"
+                                                                                                                                                                                                                                                    xmlns="http://www.w3.org/2000/svg">
+                      <rect
+                        height="20"
+                        rx="5"
+                        ry="5"
+                        width="20"
+                        x="2"
+                        y="2">
+                      </rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z">
+                      </path>
+                      <line
+                        x1="17.5"
+                        x2="17.51"
+                        y1="6.5"
+                        y2="6.5">
+                      </line>
+                    </svg></a>
+                </div>
+              </div>
+              <div class="col-span-1">
+                <h3 class="font-bold text-lg mb-6 text-[#FAEDCD]">
+                  リンク
+                </h3>
+                <ul class="space-y-3">
+                  <li>
+                    <a class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" href="#about"><svg
+                                                                                                                        aria-hidden="true"
+                                                                                                                        class="lucide lucide-chevron-right w-4 h-4"
+                                                                                                                        fill="none"
+                                                                                                                        height="24"
+                                                                                                                        stroke="currentColor"
+                                                                                                                        stroke-linecap="round"
+                                                                                                                        stroke-linejoin="round"
+                                                                                                                        stroke-width="2"
+                                                                                                                        viewbox="0 0 24 24"
+                                                                                                                        width="24"
+                                                                                                                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="m9 18 6-6-6-6">
+                        </path>
+                      </svg>
+                      当院について</a>
+                  </li>
+                  <li>
+                    <a class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" href="#services"><svg
+                                                                                                                           aria-hidden="true"
+                                                                                                                           class="lucide lucide-chevron-right w-4 h-4"
+                                                                                                                           fill="none"
+                                                                                                                           height="24"
+                                                                                                                           stroke="currentColor"
+                                                                                                                           stroke-linecap="round"
+                                                                                                                           stroke-linejoin="round"
+                                                                                                                           stroke-width="2"
+                                                                                                                           viewbox="0 0 24 24"
+                                                                                                                           width="24"
+                                                                                                                           xmlns="http://www.w3.org/2000/svg">
+                        <path d="m9 18 6-6-6-6">
+                        </path>
+                      </svg>
+                      特徴・アプローチ</a>
+                  </li>
+                  <li>
+                    <a class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" href="#pricing"><svg
+                                                                                                                          aria-hidden="true"
+                                                                                                                          class="lucide lucide-chevron-right w-4 h-4"
+                                                                                                                          fill="none"
+                                                                                                                          height="24"
+                                                                                                                          stroke="currentColor"
+                                                                                                                          stroke-linecap="round"
+                                                                                                                          stroke-linejoin="round"
+                                                                                                                          stroke-width="2"
+                                                                                                                          viewbox="0 0 24 24"
+                                                                                                                          width="24"
+                                                                                                                          xmlns="http://www.w3.org/2000/svg">
+                        <path d="m9 18 6-6-6-6">
+                        </path>
+                      </svg>
+                      メニュー・料金</a>
+                  </li>
+                  <li>
+                    <a class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" href="#access"><svg
+                                                                                                                         aria-hidden="true"
+                                                                                                                         class="lucide lucide-chevron-right w-4 h-4"
+                                                                                                                         fill="none"
+                                                                                                                         height="24"
+                                                                                                                         stroke="currentColor"
+                                                                                                                         stroke-linecap="round"
+                                                                                                                         stroke-linejoin="round"
+                                                                                                                         stroke-width="2"
+                                                                                                                         viewbox="0 0 24 24"
+                                                                                                                         width="24"
+                                                                                                                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="m9 18 6-6-6-6">
+                        </path>
+                      </svg>
+                      アクセス</a>
+                  </li>
+                  <li>
+                    <a class="text-gray-400 hover:text-white transition-colors flex items-center gap-2" href="#contact"><svg
+                                                                                                                          aria-hidden="true"
+                                                                                                                          class="lucide lucide-chevron-right w-4 h-4"
+                                                                                                                          fill="none"
+                                                                                                                          height="24"
+                                                                                                                          stroke="currentColor"
+                                                                                                                          stroke-linecap="round"
+                                                                                                                          stroke-linejoin="round"
+                                                                                                                          stroke-width="2"
+                                                                                                                          viewbox="0 0 24 24"
+                                                                                                                          width="24"
+                                                                                                                          xmlns="http://www.w3.org/2000/svg">
+                        <path d="m9 18 6-6-6-6">
+                        </path>
+                      </svg>
+                      ご予約・お問い合わせ</a>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-span-1">
+                <h3 class="font-bold text-lg mb-6 text-[#FAEDCD]">
+                  店舗情報
+                </h3>
+                <address class="text-gray-400 not-italic space-y-3 text-sm">
+                  <p class="flex items-start gap-3">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-map-pin w-5 h-5 shrink-0 mt-0.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                      </path>
+                      <circle
+                        cx="12"
+                        cy="10"
+                        r="3">
+                      </circle>
+                    </svg>
+                    <span>〒306-0023
+                      <br/>
+                      茨城県古河市本町4-6-9</span>
+                  </p>
+                  <p class="flex items-center gap-3">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-phone w-5 h-5 shrink-0"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384">
+                      </path>
+                    </svg>
+                    <span>090-4824-4389</span>
+                  </p>
+                  <p class="flex items-start gap-3">
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-clock w-5 h-5 shrink-0 mt-0.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewbox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10">
+                      </circle>
+                      <polyline points="12 6 12 12 16 14">
+                      </polyline>
+                    </svg>
+                    <span>月火木金 9:00-17:00
+                      <br/>
+                      水土日 9:00-21:00</span>
+                  </p>
+                </address>
+              </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+              <p>
+                &copy; 2026 ボディーメイク&amp;ケア コネクト. All rights reserved.
+              </p>
+              <button aria-label="トップへ戻る" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gray-700 transition-colors">
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-arrow-up w-5 h-5"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path d="m5 12 7-7 7 7">
+                  </path>
+                  <path d="M12 19V5">
+                  </path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+    <!-- ランタイム: グローバル関数（モジュール script より前に定義） -->
+    <!-- ユーザーコード（import 文がそのまま残っている ESM） -->
+  </body>
+</html>
